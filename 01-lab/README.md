@@ -8,6 +8,7 @@ Le but n'est pas de reproduire immédiatement une infrastructure complexe, mais 
 
 - [Architecture cible du laboratoire](architecture.md)
 - [Virtualisation : notions et préparation](virtualization.md)
+- [Linux sur PC — démarrage, permissions et TP de consolidation](linux/README.md)
 
 ## Objectifs du laboratoire
 
@@ -53,13 +54,13 @@ Cette architecture est une cible d'apprentissage. Les machines et services seron
 - [ ] choisir l'outil de virtualisation ;
 - [ ] comprendre ce qu'est une machine virtuelle ;
 - [ ] comprendre NAT, réseau interne et bridge ;
-- [ ] créer une première machine virtuelle.
+- [x] créer une première machine virtuelle (installation Ubuntu documentée dans [Ubuntu-TP1](ubuntu-tp1/README.md) ; disponibilité actuelle à vérifier).
 
 ### Phase 2 — Systèmes
 
-- [ ] installer une machine Linux ;
+- [x] installer une machine Linux (Ubuntu en VM et Raspberry Pi OS : installations historiques documentées) ;
 - [ ] installer une machine Windows ;
-- [ ] apprendre utilisateurs, groupes, fichiers et permissions ;
+- [ ] apprendre utilisateurs, groupes, fichiers et permissions (notions abordées ; [TP de validation](linux/README.md) à réaliser) ;
 - [ ] pratiquer les commandes système de base ;
 - [ ] documenter les erreurs rencontrées.
 

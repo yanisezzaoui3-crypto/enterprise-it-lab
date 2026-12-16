@@ -32,8 +32,10 @@ La construction du laboratoire est maintenant planifiée et documentée :
 
 - [Feuille de route du laboratoire](01-lab/README.md)
 - [Architecture cible](01-lab/architecture.md)
-- [Raspberry Pi 5 : premier démarrage réussi de Raspberry Pi OS (6 novembre 2026)](01-lab/raspberry-pi/README.md) — dépannage des supports USB/microSD, diagnostic PowerShell/DiskPart, bureau graphique vérifié sur écran externe ; publication des deux nouvelles photos encore à finaliser. Projet suivant : serveur Minecraft Java avec Paper, non encore installé.
+- [Raspberry Pi 5 : premier démarrage réussi de Raspberry Pi OS (6 novembre 2026)](01-lab/raspberry-pi/README.md) — dépannage des supports USB/microSD, diagnostic PowerShell/DiskPart, bureau graphique vérifié sur écran externe ; publication des deux nouvelles photos encore à finaliser. [Serveur Paper : démarrage et connectivité IP documentés le 12 novembre](01-lab/raspberry-pi/minecraft-paper-lan-2026-11-12.md) ; connexion multijoueur encore à confirmer. SSH et installation de MariaDB déclarés réussis le 13 novembre ; fonctionnement de la pile web à vérifier.
 - [Première VM Ubuntu avec VirtualBox](01-lab/ubuntu-tp1/README.md) — Ubuntu 24.04.5 LTS installé le 2 novembre 2026 ; premier démarrage sur le bureau confirmé, dépannage et captures documentés.
+
+- [Linux sur PC : démarrage et permissions — session Fab Lab de décembre](01-lab/linux/README.md) — boot pratiqué selon le compte rendu ; permissions `rwx`, user/group/other et représentation binaire abordées, pratique autonome à consolider.
 
 ### 02 — Réseau
 
@@ -43,7 +45,7 @@ La construction du laboratoire est maintenant planifiée et documentée :
 - [Troisième réseau : deux sous-réseaux reliés par un routeur](02-reseau/03-routeur-deux-reseaux/README.md) — table de routage interprétée avec accompagnement ; pings PC0↔PC3, PC1→PC3 et PC2→PC3 réussis (4 réponses sur 4), puis trajet PC3→PC1 observé en mode Simulation le 27 octobre 2026.
 
 ### Prochaine étape
-Créer le dossier Lab-Linux dans Ubuntu, vérifier la disposition QWERTZ suisse et pratiquer les premières commandes Linux. En parallèle, réaliser une panne volontaire d'adressage dans Packet Tracer et la corriger, puis reproduire la configuration avec moins d'aide. Le fichier .pkt du premier exercice est présent dans le dépôt ; ceux des exercices suivants restent à ajouter.
+Priorité : [TP Linux sur PC](01-lab/linux/README.md), convertir les permissions et les appliquer avec `chmod`, vérifier avec `ls -l` et `stat`, puis répéter sans aide. Ensuite, consolider les commandes Linux et réseau. Le diagnostic volontaire d'adressage dans Packet Tracer et l'ajout des fichiers .pkt des exercices suivants restent à faire.
 
 ## Principe du dépôt
 
