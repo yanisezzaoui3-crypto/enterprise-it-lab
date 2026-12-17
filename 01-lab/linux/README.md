@@ -73,3 +73,11 @@ Sources de travail à consulter sur Linux : `man chmod`, `man ls`, `man stat`, `
 **Preuves et limites :** compte rendu de l'apprenant ; aucune capture ni sortie de terminal fournie pour cette séance. Les commandes et résultats ci-dessus constituent des exercices proposés et non des résultats observés.
 
 **Prochaine action :** reproduire le TP permissions, une commande à la fois, puis consigner les résultats réels.
+
+## 5. Kali Linux sous WSL 2 — 17 décembre 2026
+
+Bureau XFCE lancé avec succès après installation de Kali, Win-KeX et XFCE, puis diagnostic accompagné d’une incompatibilité de Win-KeX 3.1.5 avec TigerVNC 1.16.2. Un correctif local et réversible a conservé TLSVnc et limité l’écoute à localhost. La capture confirme l’affichage du bureau ; une erreur du service de notifications XFCE reste à résoudre. Les exercices de cybersécurité ne sont pas encore validés.
+
+![Bureau Kali Linux sous WSL 2 après dépannage](kali-wsl-2026-12-17.webp)
+
+Références : [documentation Win-KeX](https://www.kali.org/docs/wsl/win-kex/) et [diagnostic de compatibilité publié par Micheal Garner](https://michealgarner.co.uk/blog/win-kex-stopped-working-after-an-upgrade-tigervnc-116-rejects-vencrypt/).
