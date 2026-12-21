@@ -109,6 +109,10 @@ Chaque exercice du laboratoire doit idéalement contenir :
 6. **Ce que j'ai compris** — explication avec mes propres mots.
 7. **Preuve** — capture, commande, configuration ou fichier lorsque c'est pertinent.
 
+### Sélection des captures
+
+Pour chaque TP, sélectionner automatiquement les captures les plus utiles à l'apprentissage et à la preuve : une capture par résultat significatif, avec une légende indiquant précisément ce qu'elle montre. Ne pas publier les doublons, le Bureau complet, les identifiants, les secrets ou autres informations personnelles. Préférer une capture de la seule fenêtre utile, et distinguer les résultats observés des étapes prévues.
+
 ## Principe
 
 Ce laboratoire est un environnement d'apprentissage.
