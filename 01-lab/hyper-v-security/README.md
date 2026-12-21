@@ -18,6 +18,32 @@ Créer une machine virtuelle Windows dédiée à l'étude de la virtualisation, 
 7. Configuration de l'ordre de démarrage sur le DVD et activation du TPM virtuel avec PowerShell ; les commandes n'ont pas affiché d'erreur.
 8. Premier démarrage : l'UEFI Hyper-V a indiqué que le chargeur du DVD n'avait pas démarré. Après redémarrage de la VM et tentative d'appuyer sur Entrée pendant la séquence de démarrage, l'écran de sélection de la langue de l'installateur Windows 11 est apparu. Le chargement du programme d'installation est confirmé, pas encore l'installation complète.
 
+9. Le programme d'installation a atteint la configuration initiale de Windows (OOBE). Le réglage réseau volontairement déconnecté a bloqué l'étape de connexion à Internet. Après diagnostic et raccordement temporaire du commutateur `Default Switch`, la configuration a repris ; l'accès au bureau reste à confirmer.
+
+## Dépannage — Configuration initiale bloquée sur le réseau
+
+**Symptôme :** l'invité affiche « Il est temps de vous connecter à un réseau », Ethernet non connecté, et le bouton Suivant est désactivé.
+
+**Cause :** la carte réseau virtuelle avait été volontairement laissée non connectée lors de la création du laboratoire. Le message ne démontre donc pas un défaut de pilote.
+
+**Diagnostic et résolution :** sur l'hôte, dans PowerShell administrateur :
+
+```powershell
+Get-VMSwitch | Select-Object Name, SwitchType
+Connect-VMNetworkAdapter -VMName "LAB-SECURITY" -SwitchName "Default Switch"
+```
+
+Le résultat du diagnostic affiche `Default Switch` de type `Internal`. La connexion de la carte virtuelle à ce commutateur a été exécutée sans erreur. De retour dans la VM, l'écran « Nous effectuons quelques préparatifs » est apparu, confirmant que le blocage initial a été franchi. La configuration complète et les mises à jour restent à vérifier.
+
+**Précaution :** la connexion est temporaire, réservée à la configuration et aux mises à jour de l'invité propre. Ne pas utiliser de comptes personnels et ne pas importer ni exécuter de fichiers suspects tant que l'isolation n'a pas été rétablie et vérifiée. Après la préparation, les commandes suivantes seront utilisées (non exécutées à ce stade) :
+
+```powershell
+Disconnect-VMNetworkAdapter -VMName "LAB-SECURITY"
+Get-VMNetworkAdapter -VMName "LAB-SECURITY" | Select-Object Name, SwitchName
+```
+
+Vérifier que le champ `SwitchName` est vide avant les exercices.
+
 ## Commandes utilisées pendant la session
 
 ```powershell
@@ -50,8 +76,8 @@ vmconnect.exe localhost LAB-SECURITY
 | RAM | 12 Go | Affichée dans les paramètres |
 | CPU virtuel | 8 vCPU | Affiché dans les paramètres ; ajustement si nécessaire |
 | Stockage | VHDX dynamique, maximum 250 Go | Capacité de 250 Go confirmée dans l'installateur |
-| Réseau de test | Déconnecté | Sélection observée dans l'assistant ; à vérifier avant test |
-| Système invité | Windows 11 x64, français | ISO téléchargée, SHA-256 vérifié ; installation en cours, 10 % observés |
+| Réseau | Default Switch temporaire | Connecté pour la configuration initiale ; déconnexion à réaliser avant les tests |
+| Système invité | Windows 11 x64, français | ISO et SHA-256 vérifiés ; configuration initiale (OOBE) en cours |
 
 ## Architecture cible
 
@@ -72,7 +98,8 @@ Un environnement virtuel n'est pas une garantie absolue de sécurité. Il faut d
 - [x] Créer la VM de génération 2.
 - [x] Vérifier l'intégrité SHA-256 de l'ISO officielle.
 - [x] Confirmer la capacité du disque virtuel : 250 Go.
-- [ ] Installer Windows dans la VM, appliquer les mises à jour avant tout essai et vérifier le TPM virtuel et le démarrage sécurisé.
+- [x] Franchir le blocage réseau de la configuration initiale grâce à une connexion temporaire au Default Switch.
+- [ ] Terminer la configuration Windows, appliquer les mises à jour avant tout essai et vérifier le TPM virtuel et le démarrage sécurisé.
 - [ ] Vérifier l'isolation réseau et l'absence de redirections de l'hôte.
 - [ ] Créer un point de contrôle de référence.
 - [ ] Réaliser des exercices défensifs avec des fichiers de test autorisés et documenter les observations.
@@ -108,9 +135,18 @@ Il s'agit d'un journal de configuration, pas encore d'un audit terminé. Aucun r
 
 ![Installation de Windows 11 en cours](captures/06-installation-en-cours.webp)
 
+**Diagnostic du blocage réseau :** la configuration initiale de Windows exige une connexion alors que la carte réseau est déconnectée.
+
+![Configuration Windows bloquée à l'étape réseau](captures/07-oobe-reseau-deconnecte.webp)
+
+**Reprise après raccordement temporaire :** Windows passe à l'écran de préparation. L'installation complète n'est pas encore confirmée.
+
+![Reprise de la configuration initiale après raccordement réseau](captures/08-oobe-reprise-configuration.webp)
+
 ## Documentation de référence
 
 - [Installation d'Hyper-V — Microsoft Learn](https://learn.microsoft.com/fr-fr/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v)
 - [Créer une machine virtuelle — Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-machine-in-hyper-v)
 - [ISO Windows 11 — Microsoft](https://www.microsoft.com/fr-fr/software-download/windows11)
-
+- [Connect-VMNetworkAdapter — Microsoft Learn](https://learn.microsoft.com/powershell/module/hyper-v/connect-vmnetworkadapter)
+- [Disconnect-VMNetworkAdapter — Microsoft Learn](https://learn.microsoft.com/powershell/module/hyper-v/disconnect-vmnetworkadapter)
