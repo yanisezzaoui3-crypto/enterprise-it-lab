@@ -8,6 +8,7 @@ Le but n'est pas de reproduire immédiatement une infrastructure complexe, mais 
 
 - [Architecture cible du laboratoire](architecture.md)
 - [Virtualisation : notions et préparation](virtualization.md)
+- [LAB-SECURITY — laboratoire Hyper-V de sécurité défensive](hyper-v-security/README.md) — VM créée le 21 décembre 2026 ; installation et isolation à finaliser.
 - [Linux sur PC — démarrage, permissions et TP de consolidation](linux/README.md)
 
 ## Objectifs du laboratoire
