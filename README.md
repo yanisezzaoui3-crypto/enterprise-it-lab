@@ -33,6 +33,7 @@ La construction du laboratoire est maintenant planifiée et documentée :
 - [Feuille de route du laboratoire](01-lab/README.md)
 - [Architecture cible](01-lab/architecture.md)
 - [Raspberry Pi 5 : premier démarrage réussi de Raspberry Pi OS (6 novembre 2026)](01-lab/raspberry-pi/README.md) — dépannage des supports USB/microSD, diagnostic PowerShell/DiskPart, bureau graphique vérifié sur écran externe ; publication des deux nouvelles photos encore à finaliser. [Serveur Paper : démarrage et connectivité IP documentés le 12 novembre](01-lab/raspberry-pi/minecraft-paper-lan-2026-11-12.md) ; connexion multijoueur encore à confirmer. SSH et installation de MariaDB déclarés réussis le 13 novembre ; fonctionnement de la pile web à vérifier.
+- [LAB-SECURITY — laboratoire Hyper-V de sécurité défensive](01-lab/hyper-v-security/README.md) — Hyper-V activé, VM de génération 2 créée le 21 décembre 2026 ; système invité et audit à finaliser.
 - [Première VM Ubuntu avec VirtualBox](01-lab/ubuntu-tp1/README.md) — Ubuntu 24.04.5 LTS installé le 2 novembre 2026 ; premier démarrage sur le bureau confirmé, dépannage et captures documentés.
 
 - [Linux sur PC : démarrage et permissions — session Fab Lab de décembre](01-lab/linux/README.md) — boot pratiqué selon le compte rendu ; permissions `rwx`, user/group/other et représentation binaire abordées, pratique autonome à consolider.
