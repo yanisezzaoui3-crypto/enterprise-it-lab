@@ -49,9 +49,9 @@ vmconnect.exe localhost LAB-SECURITY
 | Génération | 2 | Confirmée |
 | RAM | 12 Go | Affichée dans les paramètres |
 | CPU virtuel | 8 vCPU | Affiché dans les paramètres ; ajustement si nécessaire |
-| Stockage | VHDX dynamique, maximum 250 Go | Valeur cible, à vérifier |
+| Stockage | VHDX dynamique, maximum 250 Go | Capacité de 250 Go confirmée dans l'installateur |
 | Réseau de test | Déconnecté | Sélection observée dans l'assistant ; à vérifier avant test |
-| Système invité | Windows 11 x64, français | ISO téléchargée, SHA-256 vérifié ; installateur démarré |
+| Système invité | Windows 11 x64, français | ISO téléchargée, SHA-256 vérifié ; installation en cours, 10 % observés |
 
 ## Architecture cible
 
@@ -71,7 +71,7 @@ Un environnement virtuel n'est pas une garantie absolue de sécurité. Il faut d
 - [x] Vérifier le stockage disponible et l'état d'Hyper-V.
 - [x] Créer la VM de génération 2.
 - [x] Vérifier l'intégrité SHA-256 de l'ISO officielle.
-- [ ] Vérifier les ressources attribuées restantes (notamment le VHDX).
+- [x] Confirmer la capacité du disque virtuel : 250 Go.
 - [ ] Installer Windows dans la VM, appliquer les mises à jour avant tout essai et vérifier le TPM virtuel et le démarrage sécurisé.
 - [ ] Vérifier l'isolation réseau et l'absence de redirections de l'hôte.
 - [ ] Créer un point de contrôle de référence.
@@ -99,6 +99,14 @@ Il s'agit d'un journal de configuration, pas encore d'un audit terminé. Aucun r
 **Choix de l'installation :** l'option « Installer Windows 11 » est sélectionnée dans l'assistant de la VM. L'avertissement de suppression doit être accepté uniquement dans cette VM dédiée, après vérification de la destination virtuelle ; la capture ne démontre pas encore que l'installation a été effectuée.
 
 ![Choix de l'installation de Windows 11](captures/04-option-installation.webp)
+
+**Vérification du support d'installation :** l'assistant affiche un seul disque virtuel de 250 Go entièrement non alloué, conforme à la configuration prévue.
+
+![Disque virtuel de 250 Go](captures/05-disque-virtuel-250-go.webp)
+
+**Installation lancée :** l'écran de progression indique 10 %. La VM doit redémarrer automatiquement ; le premier accès au bureau reste à confirmer.
+
+![Installation de Windows 11 en cours](captures/06-installation-en-cours.webp)
 
 ## Documentation de référence
 
