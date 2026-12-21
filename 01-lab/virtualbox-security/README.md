@@ -11,7 +11,7 @@ Reproduire le laboratoire Windows de sécurité défensive avec Oracle VirtualBo
 - Installation de VirtualBox 7.2.24 depuis WinGet ; l'intégrité de l'installateur a été vérifiée par WinGet et l'installation a réussi.
 - Création et enregistrement de `LAB-SECURITY-VBOX` avec `VBoxManage` ; création du disque VDI dynamique et montage du support d'installation automatique.
 - Réutilisation de l'ISO officielle Windows 11 vérifiée pendant le [laboratoire Hyper-V](../hyper-v-security/README.md). Le programme a identifié Windows 11 Professionnel en français, build 26300.9457, index 6.
-- Lancement de l'installation automatisée avec un compte local dédié ; aucun compte personnel n'est requis dans cette VM de test. Le programme a démarré la VM mais n'a pas encore confirmé la fin de l'installation.
+- Lancement de l'installation automatisée avec un compte local dédié ; aucun compte personnel n'est requis dans cette VM de test. L'accès au bureau de Windows 11 a ensuite été observé.
 
 ```powershell
 winget install --id Oracle.VirtualBox -e
@@ -57,17 +57,21 @@ Select-Object -Last 30
 
 La première tentative de relance a retourné `VBOX_E_INVALID_OBJECT_STATE` (session encore verrouillée). La VM a ensuite pu démarrer sans désactiver Hyper-V ni les protections de l'hôte. L'arrêt forcé est réservé à la VM bloquée ; il ne faut pas l'utiliser si une installation ou une écriture est en cours.
 
-**Vérification.** L'interface de VirtualBox affiche désormais la progression de l'installation Windows 11 à 10 %. Le blocage d'écran noir est franchi, mais l'installation et le premier accès au bureau restent à confirmer.
+**Vérification.** L'interface de VirtualBox affiche désormais la progression de l'installation Windows 11 à 10 %. Le blocage d'écran noir est franchi ; le premier accès au bureau a ensuite été confirmé visuellement.
 
 ![Installation Windows 11 à 10 % après correction](captures/02-installation-reprise.webp)
 
 La mention « Instantané 1 » est visible dans cette capture. Cet instantané intermédiaire ne constitue pas un état de référence propre.
 
+**Premier accès au bureau (21 décembre) :** Windows 11 a démarré dans VirtualBox après l'installation automatique. L'avertissement VirtualBox concerne la capture du clavier et de la souris, pas un incident de sécurité. La touche Ctrl droite libère les périphériques pour revenir à l'hôte.
+
+![Premier bureau Windows 11 dans VirtualBox](captures/03-premier-bureau-windows11.webp)
+
 ## Précautions et suites
 
 - [x] Installer VirtualBox et créer la VM en PowerShell.
 - [x] Diagnostiquer l'écran noir et franchir le blocage UEFI.
-- [ ] Terminer l'installation et confirmer l'accès au bureau Windows.
+- [x] Terminer l'installation et confirmer visuellement l'accès au bureau Windows.
 - [ ] Remplacer le mot de passe temporaire du compte local : l'outil d'installation automatique a affiché ce secret dans son journal console malgré la saisie masquée. Aucun secret, fichier de réponses ou journal brut n'est publié dans ce dépôt.
 - [ ] Installer les mises à jour et les outils d'analyse dans un invité propre.
 - [ ] Vérifier puis désactiver la connexion réseau et toute intégration non nécessaire avec l'hôte avant les exercices ; créer un nouvel instantané de référence.
