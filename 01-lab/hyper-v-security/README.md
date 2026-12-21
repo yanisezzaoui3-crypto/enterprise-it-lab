@@ -14,6 +14,10 @@ Créer une machine virtuelle Windows dédiée à l'étude de la virtualisation, 
 4. Création de l'ordinateur virtuel `LAB-SECURITY`, de génération 2. Sa présence dans le gestionnaire et son état arrêté ont été constatés.
 5. Téléchargement de l'image ISO officielle de Windows 11 x64, en français, lancé depuis le site Microsoft. Le premier essai était un assistant de mise à jour et non une ISO ; le bon format a ensuite été sélectionné. Le téléchargement s'est terminé et l'empreinte SHA-256 calculée a correspondu à celle publiée par Microsoft pour le français 64 bits.
 
+6. Après un avertissement d'ouverture de l'ISO répété, redémarrage de l'hôte et association directe de l'ISO au lecteur DVD virtuel via PowerShell. Le lecteur SCSI affiche un média ISO.
+7. Configuration de l'ordre de démarrage sur le DVD et activation du TPM virtuel avec PowerShell ; les commandes n'ont pas affiché d'erreur.
+8. Premier démarrage : l'UEFI Hyper-V a indiqué que le chargeur du DVD n'avait pas démarré. Après redémarrage de la VM et tentative d'appuyer sur Entrée pendant la séquence de démarrage, l'écran de sélection de la langue de l'installateur Windows 11 est apparu. Le chargement du programme d'installation est confirmé, pas encore l'installation complète.
+
 ## Commandes utilisées pendant la session
 
 ```powershell
@@ -24,6 +28,17 @@ virtmgmt.msc
 ```
 
 Les commandes de gestion des fonctionnalités Windows nécessitent un terminal administrateur.
+
+Pour le lecteur DVD, l'ordre de démarrage et le TPM virtuel :
+
+```powershell
+Get-VMDvdDrive -VMName "LAB-SECURITY"
+$dvd = Get-VMDvdDrive -VMName "LAB-SECURITY"
+Set-VMFirmware -VMName "LAB-SECURITY" -FirstBootDevice $dvd
+Set-VMKeyProtector -VMName "LAB-SECURITY" -NewLocalKeyProtector
+Enable-VMTPM -VMName "LAB-SECURITY"
+vmconnect.exe localhost LAB-SECURITY
+```
 
 ## Configuration
 
@@ -36,7 +51,7 @@ Les commandes de gestion des fonctionnalités Windows nécessitent un terminal a
 | CPU virtuel | 8 vCPU | Affiché dans les paramètres ; ajustement si nécessaire |
 | Stockage | VHDX dynamique, maximum 250 Go | Valeur cible, à vérifier |
 | Réseau de test | Déconnecté | Sélection observée dans l'assistant ; à vérifier avant test |
-| Système invité | Windows 11 x64, français | ISO téléchargée, SHA-256 vérifié ; installation à réaliser |
+| Système invité | Windows 11 x64, français | ISO téléchargée, SHA-256 vérifié ; installateur démarré |
 
 ## Architecture cible
 
@@ -76,6 +91,10 @@ Il s'agit d'un journal de configuration, pas encore d'un audit terminé. Aucun r
 **Configuration réseau proposée dans l'assistant :** la carte réseau est non connectée. L'absence de connexion devra être à nouveau contrôlée avant les tests.
 
 ![Sélection réseau non connecté](captures/02-reseau-deconnecte.webp)
+
+**Démarrage réussi de l'ISO :** l'assistant Windows 11 affiche la sélection de la langue dans la fenêtre de connexion à LAB-SECURITY. C'est la preuve du chargement du programme d'installation.
+
+![Installateur Windows 11 dans la VM](captures/03-demarrage-iso-windows11.webp)
 
 ## Documentation de référence
 
