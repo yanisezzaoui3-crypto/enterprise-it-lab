@@ -96,6 +96,10 @@ Il s'agit d'un journal de configuration, pas encore d'un audit terminé. Aucun r
 
 ![Installateur Windows 11 dans la VM](captures/03-demarrage-iso-windows11.webp)
 
+**Choix de l'installation :** l'option « Installer Windows 11 » est sélectionnée dans l'assistant de la VM. L'avertissement de suppression doit être accepté uniquement dans cette VM dédiée, après vérification de la destination virtuelle ; la capture ne démontre pas encore que l'installation a été effectuée.
+
+![Choix de l'installation de Windows 11](captures/04-option-installation.webp)
+
 ## Documentation de référence
 
 - [Installation d'Hyper-V — Microsoft Learn](https://learn.microsoft.com/fr-fr/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v)
