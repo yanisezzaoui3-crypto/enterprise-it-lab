@@ -1,6 +1,6 @@
 # Laboratoire de sécurité défensive — VirtualBox
 
-**Session : 21 décembre 2026 — En cours**
+**Sessions : 21 et 23 décembre 2026 — En cours**
 
 ## Objectif
 
@@ -67,6 +67,17 @@ La mention « Instantané 1 » est visible dans cette capture. Cet instantané i
 
 ![Premier bureau Windows 11 dans VirtualBox](captures/03-premier-bureau-windows11.webp)
 
+## Session du 23 décembre — préparation et première analyse statique
+
+La VM a été redémarrée après revue de la configuration. Aucun exécutable inconnu n'a été lancé.
+
+- Aucun dossier partagé configuré ; presse-papiers et glisser-déposer désactivés.
+- Désactivation de l'interface réseau demandée ; l'icône d'absence de connexion est visible dans Windows invité. L'état final des quatre adaptateurs et du contrôleur USB reste à confirmer.
+- Un instantané existant a été identifié ; il ne remplace pas un nouvel instantané de référence après vérification de l'isolation.
+- Trois commandes d'analyse statique ont été pratiquées dans Kali WSL : `sha256sum`, `file` et `xxd`.
+
+[Rapport de la session : analyse statique, commandes, résultats et captures](analyse-statique-2026-12-23.md).
+
 ## Précautions et suites
 
 - [x] Installer VirtualBox et créer la VM en PowerShell.
@@ -75,9 +86,10 @@ La mention « Instantané 1 » est visible dans cette capture. Cet instantané i
 - [ ] Remplacer le mot de passe temporaire du compte local : l'outil d'installation automatique a affiché ce secret dans son journal console malgré la saisie masquée. Aucun secret, fichier de réponses ou journal brut n'est publié dans ce dépôt.
 - [ ] Installer les mises à jour et les outils d'analyse dans un invité propre.
 - [ ] Vérifier puis désactiver la connexion réseau et toute intégration non nécessaire avec l'hôte avant les exercices ; créer un nouvel instantané de référence.
-- [ ] Réaliser des exercices d'analyse statique avec des fichiers autorisés et consigner les observations et leurs limites.
+- [x] Réaliser une première lecture statique des métadonnées et documenter les résultats.
+- [ ] Consolider l'analyse sur des échantillons de test inoffensifs et autorisés.
 
-La VM est un environnement d'apprentissage, pas une garantie absolue de sécurité. Aucun fichier suspect n'a été analysé ou déclaré sain à ce stade.
+La VM est un environnement d'apprentissage, pas une garantie absolue de sécurité. Aucun exécutable suspect n'a été lancé ni déclaré sain. La première analyse statique porte uniquement sur un fichier de métadonnées.
 
 ## Références
 
